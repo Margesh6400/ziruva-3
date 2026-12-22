@@ -3,6 +3,7 @@
 # dependencies
 /node_modules
 /.pnp
+/Ziruva-purse*
 .pnp.*
 .yarn/*
 !.yarn/patches

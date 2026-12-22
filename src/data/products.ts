@@ -25,11 +25,19 @@ export interface Product {
     image: string;
     label: string;
   }[];
+  // Shown when a collection card is hovered: the same bag, styled or worn.
+  hover?: string;
+  // Detail shots shown below the main image; they never change the colourway.
+  gallery?: {
+    image: string;
+    label: string;
+  }[];
 }
 
 export const products: Product[] = [
   {
     id: "la-prisme",
+    hover: "/images/hover/la-prisme.webp",
     name: "La Prisme",
     collection: "Hero",
     price: "£ 220",
@@ -57,6 +65,7 @@ export const products: Product[] = [
   },
   {
     id: "la-barre",
+    hover: "/images/hover/la-barre.webp",
     name: "La Barre",
     collection: "Hero",
     price: "£ 225",
@@ -84,6 +93,7 @@ export const products: Product[] = [
   },
   {
     id: "la-toile",
+    hover: "/images/hover/la-toile.webp",
     name: "La Toile",
     collection: "La Signature",
     price: "£ 212",
@@ -111,6 +121,7 @@ export const products: Product[] = [
   },
   {
     id: "la-peau",
+    hover: "/images/hover/la-peau.webp",
     name: "La Peau",
     collection: "La Signature",
     price: "£ 200",
@@ -138,6 +149,7 @@ export const products: Product[] = [
   },
   {
     id: "la-douce",
+    hover: "/images/hover/la-douce.webp",
     name: "La Douce",
     collection: "La Signature",
     price: "£ 180",
@@ -165,6 +177,7 @@ export const products: Product[] = [
   },
   {
     id: "la-lune",
+    hover: "/images/hover/la-lune.webp",
     name: "La Lune",
     collection: "L'Édition",
     price: "£ 185",
@@ -203,18 +216,24 @@ export const products: Product[] = [
     specs: {
       material: "Semi-Aniline Calfskin in Urban Taupe",
       hardware: "Brushed Nickel Zippers & Magnetic Closures",
-      dimensions: "22cm x 16cm x 6cm",
+      dimensions: "26cm x 18cm x 7cm",
       origin: "Veneto, Italy · Modernist Lab",
       serial: "ZR.SI-AR.006-F",
       lining: "Breathable Tech-Linen Lining",
-      strap: "Adjustable Webbing & Leather Hybrid Strap",
+      strap: "Adjustable Leather Strap (85–110 cm)",
       closure: "Industrial-Grade Dual Zip System",
       interior: "One main compartment with a built-in cardholder"
     },
     narrative: "The crescent redefined for the modern age. L'Arc balances a sleek, modern curve with a minimalist taupe aesthetic. This edition features an integrated strap pouch and brushed nickel hardware for seamless urban utility.",
     variants: [
-      { color: "#9A8F85", image: "/images/la-arc-attached.jpg", label: "Urban Taupe" },
-      { color: "#800000", image: "/images/la-toile-attached.jpg", label: "Royal Burgundy" }
+      { color: "#9A8F85", image: "/images/la-arc-attached.jpg", label: "Urban Taupe" }
+    ],
+    gallery: [
+      { image: "/images/l-arc/detail-pouch.webp", label: "detachable mini pouch with snap closure, strap loops and nickel D-ring" },
+      { image: "/images/l-arc/detail-pull.webp", label: "double leather zipper pull on the brushed nickel slider" },
+      { image: "/images/l-arc/detail-buckle.webp", label: "adjustable strap with nickel buckle, keepers and rivets" },
+      { image: "/images/l-arc/detail-strap-tab.webp", label: "strap end box-stitched to the crescent's side" },
+      { image: "/images/l-arc/profile-side.webp", label: "side profile showing the 7 cm gusset" }
     ]
   }
 ];
