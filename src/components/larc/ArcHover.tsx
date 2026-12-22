@@ -3,6 +3,10 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { mountStudio } from "./studio";
 
+// Pointer position that maps to the cover pose (yaw 0.54, pitch 0.072).
+const restX = 0.36,
+  restY = 0.49;
+
 export default function ArcHover({
   alt,
   preload = false,
@@ -14,11 +18,15 @@ export default function ArcHover({
   const image = useRef<HTMLImageElement>(null);
   const position = useRef<[number, number] | null>(null);
   const studio = useRef<ReturnType<typeof mountStudio> | null>(null);
+  // Touch turns the bag by dragging sideways; the pose is kept as a virtual
+  // pointer position, starting at the cover pose.
+  const drag = useRef<{ id: number; x: number; from: number } | null>(null);
+  const turn = useRef(restX);
   useEffect(() => {
     const container = root.current!;
     const cover = image.current!;
     const media = matchMedia(
-      "(any-hover:hover) and (prefers-reduced-motion:no-preference)",
+      "(prefers-reduced-motion:no-preference)",
     );
     let visible = false;
     let canvas: HTMLCanvasElement | null = null;
@@ -73,8 +81,20 @@ export default function ArcHover({
       stop();
     };
   }, []);
+  function press(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === "mouse") return;
+    drag.current = { id: e.pointerId, x: e.clientX, from: turn.current };
+  }
   function track(e: React.PointerEvent<HTMLDivElement>) {
-    if (e.pointerType === "touch") return;
+    if (e.pointerType !== "mouse") {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId) return;
+      const width = e.currentTarget.getBoundingClientRect().width;
+      turn.current = Math.min(1, Math.max(0, d.from - (1.2 * (e.clientX - d.x)) / width));
+      position.current = [turn.current, restY];
+      studio.current?.move(...position.current);
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     position.current = [
       (e.clientX - rect.left) / rect.width,
@@ -82,7 +102,13 @@ export default function ArcHover({
     ];
     studio.current?.move(...position.current);
   }
+  function release(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === "mouse") reset();
+    else if (drag.current?.id === e.pointerId) drag.current = null;
+  }
   function reset() {
+    drag.current = null;
+    turn.current = restX;
     position.current = null;
     studio.current?.reset();
   }
@@ -90,11 +116,15 @@ export default function ArcHover({
     <div
       ref={root}
       onPointerEnter={track}
+      onPointerDown={press}
       onPointerMove={track}
-      onPointerLeave={reset}
+      onPointerUp={release}
+      onPointerLeave={release}
       onPointerCancel={reset}
       style={{
         position: "absolute",
+        // Vertical swipes still scroll the page; sideways drags turn the bag.
+        touchAction: "pan-y",
         inset: 0,
         overflow: "hidden",
         background:
