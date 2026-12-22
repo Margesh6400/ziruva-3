@@ -7,6 +7,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion, Variants, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import ArcHover from "@/components/larc/ArcHover";
+import BagHover, { modelledBags } from "@/components/bags/BagHover";
+import type { BagId } from "@/components/bags/studio";
 import Link from "next/link";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { useCart } from "@/context/CartContext";
@@ -54,7 +57,9 @@ function MobileProduct({ product }: { product: Product }) {
       productId: product.id,
       name: product.name,
       price,
-      image: activeImage,
+      image: product.gallery?.some((g) => g.image === activeImage)
+        ? product.image
+        : activeImage,
       colorLabel,
       scarfQty,
       scarfPrice,
@@ -80,13 +85,19 @@ function MobileProduct({ product }: { product: Product }) {
               transition={{ duration: 0.5 }}
               style={{ width: "100%", height: "100%", position: "relative" }}
             >
-              <Image
-                src={activeImage}
-                alt={product.alt}
-                fill
-                style={{ objectFit: "cover" }}
-                priority
-              />
+              {product.id === "l-arc" && activeImage === product.image ? (
+                <ArcHover alt={product.alt} preload />
+              ) : modelledBags.includes(product.id) && activeImage === product.image ? (
+                <BagHover id={product.id as BagId} alt={product.alt} preload />
+              ) : (
+                <Image
+                  src={activeImage}
+                  alt={product.alt}
+                  fill
+                  style={{ objectFit: "cover" }}
+                  priority
+                />
+              )}
             </motion.div>
           </AnimatePresence>
           
@@ -117,7 +128,7 @@ function MobileProduct({ product }: { product: Product }) {
           scrollbarWidth: "none"
         }} className="no-scrollbar">
           <style>{`.no-scrollbar::-webkit-scrollbar { display: none; }`}</style>
-          {[product.image, ...(product.variants?.map(v => v.image) || [])].map((img, i) => (
+          {[product.image, ...(product.variants?.map(v => v.image) || []), ...(product.gallery?.map(g => g.image) || [])].map((img, i) => (
             <button
               key={i}
               onClick={() => setActiveImage(img)}
@@ -412,7 +423,9 @@ function DesktopProduct({ product }: { product: Product }) {
       productId: product.id,
       name: product.name,
       price,
-      image: activeImage,
+      image: product.gallery?.some((g) => g.image === activeImage)
+        ? product.image
+        : activeImage,
       colorLabel,
       scarfQty,
       scarfPrice,
@@ -714,13 +727,19 @@ function DesktopProduct({ product }: { product: Product }) {
                   overflow: "hidden",
                 }}
               >
-                <Image
-                  src={activeImage}
-                  alt={product.alt}
-                  fill
-                  style={{ objectFit: "cover" }}
-                  priority
-                />
+                {product.id === "l-arc" && activeImage === product.image ? (
+                  <ArcHover alt={product.alt} preload />
+                ) : modelledBags.includes(product.id) && activeImage === product.image ? (
+                  <BagHover id={product.id as BagId} alt={product.alt} preload />
+                ) : (
+                  <Image
+                    src={activeImage}
+                    alt={product.alt}
+                    fill
+                    style={{ objectFit: "cover" }}
+                    priority
+                  />
+                )}
               </motion.div>
 
               {/* Detail Mesh (Demo Close-ups) */}
@@ -728,7 +747,8 @@ function DesktopProduct({ product }: { product: Product }) {
                 style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginTop: "2rem" }}
               >
                 {product.variants ? (
-                  product.variants.map((v, i) => (
+                  <>
+                  {product.variants.map((v, i) => (
                     <div
                       key={i}
                       onClick={() => setActiveImage(v.image)}
@@ -747,7 +767,29 @@ function DesktopProduct({ product }: { product: Product }) {
                         style={{ objectFit: "cover", opacity: activeImage === v.image ? 1 : 0.6 }}
                       />
                     </div>
-                  ))
+                  ))}
+                  {product.gallery?.map((g) => (
+                    <div
+                      key={g.image}
+                      onClick={() => setActiveImage(g.image)}
+                      style={{
+                        position: "relative",
+                        aspectRatio: "1/1",
+                        background: product.bg,
+                        overflow: "hidden",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Image
+                        src={g.image}
+                        alt={`ZIRUVA ${product.name} — ${g.label}`}
+                        fill
+                        sizes="(max-width: 1440px) 25vw, 360px"
+                        style={{ objectFit: "cover", opacity: activeImage === g.image ? 1 : 0.85 }}
+                      />
+                    </div>
+                  ))}
+                  </>
                 ) : (
                   <>
                     <div

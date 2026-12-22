@@ -4,6 +4,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Image from "next/image";
+import ArcHover from "@/components/larc/ArcHover";
+import BagHover, { modelledBags } from "@/components/bags/BagHover";
+import type { BagId } from "@/components/bags/studio";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useIsMobile } from "@/hooks/useMediaQuery";
@@ -26,6 +29,7 @@ const cardVariants: Variants = {
 
 function ProductCard({ product, isMobile }: { product: Product; isMobile?: boolean }) {
   const [hovered, setHovered] = useState(false);
+  const is3D = product.id === "l-arc" || modelledBags.includes(product.id);
 
   return (
     <Link href={`/product/${product.id}`} style={{ textDecoration: "none" }}>
@@ -65,21 +69,25 @@ function ProductCard({ product, isMobile }: { product: Product; isMobile?: boole
 
         <div style={{ position: "relative", height: isMobile ? "220px" : "450px", overflow: "hidden" }}>
           <motion.div
-            animate={{ scale: hovered ? 1.05 : 1 }}
+            animate={{ scale: hovered && !is3D ? 1.05 : 1 }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             style={{ width: "100%", height: "100%", position: "relative" }}
           >
-            <Image
-              src={product.image}
-              alt={product.alt}
-              fill
-              sizes={isMobile ? "50vw" : "(max-width: 768px) 100vw, 33vw"}
-              style={{ objectFit: "cover" }}
-            />
-            {product.variants && product.variants.length > 1 && !isMobile && (
+            {product.id === "l-arc" ? <ArcHover alt={product.alt} /> : modelledBags.includes(product.id) ? (
+              <BagHover id={product.id as BagId} alt={product.alt} />
+            ) : (
               <Image
-                src={product.variants[1].image}
-                alt={product.variants[1].label}
+                src={product.image}
+                alt={product.alt}
+                fill
+                sizes={isMobile ? "50vw" : "(max-width: 768px) 100vw, 33vw"}
+                style={{ objectFit: "cover" }}
+              />
+            )}
+            {product.hover && !isMobile && !is3D && (
+              <Image
+                src={product.hover}
+                alt={`${product.name} styled`}
                 fill
                 sizes="33vw"
                 style={{
