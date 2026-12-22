@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Script from "next/script";
 import { Product, products } from "@/data/products";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -13,8 +12,6 @@ import type { BagId } from "@/components/bags/studio";
 import Link from "next/link";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { useCart } from "@/context/CartContext";
-
-const siteUrl = "https://ziruvaofficial.com";
 
 const EASE = [0.25, 0.46, 0.45, 0.94];
 
@@ -943,67 +940,5 @@ function DesktopProduct({ product }: { product: Product }) {
 export default function ProductClient({ product }: { product: Product }) {
   const isMobile = useIsMobile();
 
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${siteUrl}/product/${product.id}`,
-    name: product.name,
-    description: product.narrative,
-    image: `${siteUrl}${product.image}`,
-    brand: {
-      "@type": "Brand",
-      name: "ZIRUVA",
-      url: siteUrl,
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: "ZIRUVA",
-      address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
-    },
-    material: product.specs.material,
-    countryOfAssembly: "IT",
-    identifier: product.specs.serial,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "GBP",
-      price: product.price.replace(/[^0-9]/g, ""),
-      availability: "https://schema.org/LimitedAvailability",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: {
-        "@type": "Organization",
-        name: "ZIRUVA",
-        url: siteUrl,
-        sameAs: ["https://ziruva.co", "https://ziruva.uk", "https://ziruvaofficial.com"],
-      },
-      shippingDetails: {
-        "@type": "OfferShippingDetails",
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "GB" },
-        shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "GBP" },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
-        },
-      },
-    },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "ZIRUVA", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Collection", item: `${siteUrl}/collection` },
-        { "@type": "ListItem", position: 3, name: product.name, item: `${siteUrl}/product/${product.id}` },
-      ],
-    },
-  };
-
-  return (
-    <>
-      <Script
-        id={`json-ld-product-${product.id}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
-      />
-      {isMobile ? <MobileProduct product={product} /> : <DesktopProduct product={product} />}
-    </>
-  );
+  return isMobile ? <MobileProduct product={product} /> : <DesktopProduct product={product} />;
 }
