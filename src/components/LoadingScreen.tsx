@@ -68,6 +68,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
     <AnimatePresence>
       {show && (
         <motion.div
+          className="site-loader"
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,

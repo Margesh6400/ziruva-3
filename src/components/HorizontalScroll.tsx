@@ -5,44 +5,10 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 
-const items = [
-  {
-    id: 1,
-    name: "La Signature Ivoire",
-    sub: "Ivory · Teal Handles",
-    material: "Vegetable-tanned calf, ivory",
-    price: "£ 190",
-    image: "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800&q=80",
-    alt: "ZIRUVA La Signature Ivoire — ivory leather handbag with teal handles, £190, SS25 luxury collection",
-  },
-  {
-    id: 2,
-    name: "L'Édition Noire",
-    sub: "Ivory · Black Structure",
-    material: "Box calf, midnight noir",
-    price: "£ 225",
-    image: "/images/bag-ivory-black.png",
-    alt: "ZIRUVA L'Édition Noire — structured ivory and black leather handbag, £225, limited edition",
-  },
-  {
-    id: 3,
-    name: "La Croco Fauve",
-    sub: "Dark Brown · Crocodile",
-    material: "Embossed croc calf, fauve",
-    price: "£ 220",
-    image: "/images/bag-brown-croc.png",
-    alt: "ZIRUVA La Croco Fauve — dark brown crocodile leather handbag, £220, limited to 30 pieces",
-  },
-  {
-    id: 4,
-    name: "La Signature Rose",
-    sub: "Classic · Limited Run",
-    material: "Full-grain nappa, blush",
-    price: "£ 185",
-    image: "/images/bag-ivory-teal-new.png",
-    alt: "ZIRUVA La Signature Rose — classic ivory leather handbag, £185, limited run SS25 collection",
-  },
-];
+import Link from "next/link";
+import { products } from "@/data/products";
+
+const items = products.slice(-4);
 
 /* ─────────────────────────────────────────────
    MOBILE
@@ -158,10 +124,12 @@ function MobileHorizontalScroll() {
               }}
             >
               <div style={{ position: "relative", width: "100%", height: "280px", overflow: "hidden" }}>
-                <img
+                <Image
+                  fill
+                  sizes="(max-width: 385px) 78vw, 300px"
                   src={item.image}
                   alt={item.alt}
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
+                  style={{ objectFit: "cover" }}
                 />
                 <div style={{ position: "absolute", bottom: "1rem", right: "1rem", opacity: 0.55 }}>
                   <span
@@ -201,7 +169,7 @@ function MobileHorizontalScroll() {
                     marginBottom: "0.3rem",
                   }}
                 >
-                  {item.sub}
+                  {item.collection}
                 </p>
                 <p
                   style={{
@@ -213,7 +181,7 @@ function MobileHorizontalScroll() {
                     marginBottom: "0.75rem",
                   }}
                 >
-                  {item.material}
+                  {item.specs.material}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <p
@@ -226,8 +194,11 @@ function MobileHorizontalScroll() {
                   >
                     {item.price}
                   </p>
-                  <button
+                  <Link
+                    href={`/product/${item.id}`}
+                    aria-label={`Discover ${item.name}`}
                     style={{
+                      textDecoration: "none",
                       fontFamily: "var(--font-fashion)",
                       fontSize: "0.5rem",
                       fontWeight: 500,
@@ -241,7 +212,7 @@ function MobileHorizontalScroll() {
                     }}
                   >
                     Discover
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -449,7 +420,7 @@ function DesktopHorizontalScroll() {
                     marginBottom: "0.3rem",
                   }}
                 >
-                  {item.sub}
+                  {item.collection}
                 </p>
                 <p
                   style={{
@@ -461,7 +432,7 @@ function DesktopHorizontalScroll() {
                     marginBottom: "0.9rem",
                   }}
                 >
-                  {item.material}
+                  {item.specs.material}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <p
@@ -474,8 +445,11 @@ function DesktopHorizontalScroll() {
                   >
                     {item.price}
                   </p>
-                  <button
+                  <Link
+                    href={`/product/${item.id}`}
+                    aria-label={`Discover ${item.name}`}
                     style={{
+                      textDecoration: "none",
                       fontFamily: "var(--font-fashion)",
                       fontSize: "0.58rem",
                       fontWeight: 500,
@@ -498,7 +472,7 @@ function DesktopHorizontalScroll() {
                     }}
                   >
                     Discover
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>

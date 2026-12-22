@@ -1,5 +1,6 @@
 "use client";
 
+import { instagram } from "@/data/site";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -41,7 +42,7 @@ const nav = [
       { label: "Terms of Use", href: "/terms" },
       { label: "Cookies", href: "#" },
       { label: "Accessibility", href: "#" },
-      { label: "Sitemap", href: "#" },
+      { label: "Sitemap", href: "/sitemap.xml" },
     ],
   },
 ];
@@ -49,7 +50,7 @@ const nav = [
 const socials = [
   {
     label: "Instagram",
-    href: "#",
+    href: instagram,
     icon: (
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="2" width="20" height="20" rx="5" />
@@ -262,7 +263,7 @@ export default function Footer() {
                 className="footer-social-link"
               >
                 {s.icon}
-                <span>{s.label}</span>
+                <span>{s.href === instagram ? "@ziruva.uk" : s.label}</span>
               </a>
             ))}
           </div>
